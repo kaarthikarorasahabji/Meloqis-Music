@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Meloqis Music",
+  "short_name": "Meloqis",
+  "description": "Listen to music from Audius and play your own audio files.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111016",
+  "theme_color": "#111016",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

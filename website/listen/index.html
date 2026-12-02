@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111016">
+  <meta name="description" content="Stream independent music and listen to your own audio files in Meloqis.">
+  <title>Meloqis · Listen</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="./"><img src="../assets/icon.png" alt="" width="34" height="34"><span>Meloqis</span></a>
+      <nav class="navigation" aria-label="Main">
+        <button data-view="listen" aria-current="page"><i data-icon="home"></i><span>Listen</span></button>
+        <button data-view="search"><i data-icon="search"></i><span>Search</span></button>
+        <button data-view="library"><i data-icon="library"></i><span>Library</span></button>
+      </nav>
+      <div class="sidebar-end">
+        <button class="quiet" data-action="import"><i data-icon="folder"></i> Add audio files</button>
+        <button class="quiet" data-action="install"><i data-icon="download"></i> Install app</button>
+        <a href="../">Android app</a>
+      </div>
+    </aside>
+
+    <main id="main" aria-label="Meloqis music player">
+      <header class="topbar">
+        <a class="brand mobile-brand" href="./"><img src="../assets/icon.png" alt="" width="30" height="30"><span>Meloqis</span></a>
+        <form id="search-form" role="search">
+          <i data-icon="search"></i>
+          <input id="search" type="search" aria-label="Find tracks or artists" placeholder="Find tracks or artists" maxlength="120" required autocomplete="off">
+        </form>
+        <button class="quiet pill" data-action="install"><i data-icon="download"></i><span>Install</span></button>
+      </header>
+
+      <div id="listen-view">
+        <h1>Listen</h1>
+        <section class="hero" id="featured" aria-label="Featured track" aria-busy="true">
+          <div class="hero-content">
+            <p class="eyebrow" id="featured-label">Featured track</p>
+            <h2 id="featured-title">Find your next favourite.</h2>
+            <p id="featured-artist"></p>
+            <button class="primary" id="featured-play" data-action="feature" disabled><i data-icon="play"></i> Play track</button>
+          </div>
+          <div class="hero-art" id="featured-art" aria-hidden="true"></div>
+        </section>
+        <section id="recent-section" class="shelf" hidden>
+          <div class="section-heading"><h2>Listen again</h2></div>
+          <div class="cards" id="recent"></div>
+        </section>
+        <section class="shelf">
+          <div class="section-heading">
+            <div><h2>Discover</h2><p>Independent music from <a href="https://audius.co/" target="_blank" rel="noopener">Audius</a></p></div>
+            <button class="pill quiet" data-action="play-all" data-section="discover" hidden><i data-icon="play"></i> Play all</button>
+          </div>
+          <div class="filters" aria-label="Discover by genre">
+            <button class="pill" data-genre="" aria-pressed="true">All</button>
+            <button class="pill" data-genre="Electronic" aria-pressed="false">Electronic</button>
+            <button class="pill" data-genre="Hip-Hop/Rap" aria-pressed="false">Hip-hop</button>
+            <button class="pill" data-genre="Ambient" aria-pressed="false">Ambient</button>
+            <button class="pill" data-genre="Pop" aria-pressed="false">Pop</button>
+          </div>
+          <div id="discover" class="track-list" aria-busy="true"><p class="state">Loading music…</p></div>
+        </section>
+      </div>
+
+      <section id="search-view" hidden>
+        <h1>Search</h1>
+        <p class="view-caption" id="search-caption">Find a track or artist on Audius.</p>
+        <div id="search-results" class="track-list"></div>
+      </section>
+
+      <section id="library-view" hidden>
+        <div class="section-heading page-heading">
+          <h1>Library</h1><button class="pill quiet" data-action="import"><i data-icon="folder"></i> Add audio files</button>
+        </div>
+        <section class="shelf"><div class="section-heading"><h2>Liked songs</h2></div><div id="liked" class="track-list"></div></section>
+        <section class="shelf"><div class="section-heading"><h2>Recent listening</h2></div><div id="library-recent" class="track-list"></div></section>
+        <section class="shelf"><div class="section-heading"><div><h2>Audio files</h2><p>Available while this session stays open</p></div></div><div id="local" class="track-list"></div></section>
+      </section>
+      <footer><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a><button class="quiet" data-action="install">Install Meloqis</button></footer>
+    </main>
+
+    <aside id="queue-panel" class="queue-panel" aria-label="Queue">
+      <div class="section-heading"><h2>Up next</h2><button type="button" class="icon-button queue-close" data-action="queue" aria-label="Close queue"><i data-icon="close"></i></button></div>
+      <div id="queue"></div>
+    </aside>
+  </div>
+
+  <div class="player" aria-label="Playback controls">
+    <div class="player-track">
+      <div id="player-cover" class="cover player-cover" aria-hidden="true"><i data-icon="note"></i></div>
+      <div class="player-copy"><strong id="player-title">Choose a track</strong><span id="player-artist">Meloqis</span></div>
+      <button class="icon-button player-like" data-action="like-current" aria-label="Like current track" aria-pressed="false" disabled><i data-icon="heart"></i></button>
+    </div>
+    <div class="player-middle">
+      <div class="transport">
+        <button class="icon-button" data-action="previous" aria-label="Previous track" disabled><i data-icon="previous"></i></button>
+        <button class="play-toggle" id="toggle" data-action="toggle" aria-label="Play" disabled><i data-icon="play"></i></button>
+        <button class="icon-button" data-action="next" aria-label="Next track" disabled><i data-icon="next"></i></button>
+      </div>
+      <div class="timeline">
+        <span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1" value="0" step="0.1" aria-label="Playback position" disabled><span id="duration">0:00</span>
+      </div>
+    </div>
+    <div class="player-tools">
+      <button class="icon-button" data-action="queue" aria-label="Open queue" aria-expanded="false" aria-controls="queue-panel"><i data-icon="queue"></i></button>
+      <button class="icon-button desktop-tool" data-action="mute" aria-label="Mute" aria-pressed="false"><i data-icon="volume"></i></button>
+    </div>
+  </div>
+
+  <p class="toast" id="status" role="status" hidden></p>
+  <input type="file" id="file-picker" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
+  <audio id="audio" preload="metadata"></audio>
+
+  <dialog id="install-guide">
+    <div class="section-heading"><h2>Install Meloqis</h2><form method="dialog"><button class="icon-button" aria-label="Close install guide"><i data-icon="close"></i></button></form></div>
+    <div id="install-instructions"></div>
+  </dialog>
+</body>
+</html>
